@@ -68,6 +68,9 @@ export default function QuickView() {
               <div className="acts">
                 {slug && <Link href={`/work/${slug}`}>Case study</Link>}
                 {p.liveUrl && p.liveUrl !== "https://www.sushinbandha.com" && <a href={p.liveUrl}>Demo</a>}
+                {p.links?.map((l) => (
+                  <a key={l.href} href={l.href}>{l.label}</a>
+                ))}
                 {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noopener">Code</a>}
               </div>
             </li>

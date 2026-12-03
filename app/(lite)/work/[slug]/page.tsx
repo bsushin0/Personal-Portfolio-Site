@@ -83,6 +83,11 @@ export default async function CaseStudyPage({ params }: Props) {
               <a className="primary" href={c.demo.href}>{c.demo.label}</a>
             </li>
           )}
+          {p.links?.map((l) => (
+            <li key={l.href}>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
           {p.githubUrl && (
             <li>
               <a href={p.githubUrl} target="_blank" rel="noopener">Code on GitHub</a>

@@ -19,6 +19,8 @@ const nowS = () => performance.now()/1000;
 
 /* ================= icons ================= */
 const ICON = {
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>',
   gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
   li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>',
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>',
@@ -1168,6 +1170,7 @@ function printPass(f, user){
   const live = f.liveUrl ? (f.liveUrl.startsWith('/') ? (window.FD_LIVE || SITE) + f.liveUrl : f.liveUrl) : null;
   const acts = [];
   if (live) acts.push(`<a class="ico" href="${esc(live)}" target="_blank" rel="noopener" aria-label="Open live demo" data-tip="Live demo" data-icon="ext"></a>`);
+  (f.links || []).forEach(l => acts.push(`<a class="ico" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${esc(l.label)}" data-tip="${esc(l.label)}" data-icon="${esc(l.icon)}"></a>`));
   if (f.githubUrl) acts.push(`<a class="ico" href="${esc(f.githubUrl)}" target="_blank" rel="noopener" aria-label="View code on GitHub" data-tip="Code" data-icon="gh"></a>`);
   const img = BAN[f.image];
   $('#passwrap').innerHTML = `<div class="pass ${user && !reduce ? 'print' : ''}"><div class="pm"><div class="ph"><span>BOARDING PASS · ${f.featured ? 'FEATURED PROJECT' : 'SELECTED WORK'}</span><b>KLAF ✈ ${esc(f.dest)}</b></div>${img ? `<img class="bn" src="${img}" alt="${esc(f.title)} banner">` : ''}<div class="pf"><div><small>PASSENGER</small><b>YOU</b></div><div><small>FLIGHT</small><b>${f.fl}</b></div><div><small>SEAT</small><b>1A</b></div><div><small>CLASS</small><b>${f.isPrivate ? 'PRIVATE' : 'PUBLIC'}</b></div></div><h3>${esc(f.title)}</h3><p>${esc(f.description)}</p><div class="tags">${f.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div><div class="ps"><small>GATE</small><span class="big">${f.gate}</span><small>STATUS</small><b class="mono">${f.st}</b><div class="bc" aria-hidden="true"></div><div class="act">${acts.length ? acts.join('') : '<span class="none">NO PUBLIC LINKS</span>'}</div></div></div>`;

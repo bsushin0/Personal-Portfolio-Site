@@ -15,6 +15,15 @@ All active goals and work logs are recorded here by Mira and her team.
 
 -->
 
+## [2026-12-03] v4.5.0 Relay and Emzi as full apps, with idea and mobile plan links
+- Task: Relay and Emzi are now full desktop apps. Their first versions moved to /idea on each app, and each has a /mobile page with the Android and iPhone design proposal
+- Projects: lib/projects.ts gets an optional links list (label, address, icon). Relay and Emzi list "The idea" and "Mobile plan", and their descriptions now describe the full apps
+- Where the links show: the boarding pass on the home page (new info and phone icons in flight-deck.js), the project cards on /quick, and the Links section of each case study
+- Case studies: Relay's result and Emzi's approach describe the full apps; demo buttons read "Open Relay" and "Open Emzi"
+- Files: lib/projects.ts, lib/case-studies.ts, app/(lite)/work/[slug]/page.tsx, app/(lite)/quick/page.tsx, public/flight-deck.js, package.json 4.5.0
+- Status: IN PROGRESS (built from site-fixes-v4.4, so it merges after that PR; needs a signed commit for the Vercel preview)
+- Next: NONE
+
 ## [2026-11-25] v4.4.0 server-rendered content, case studies, link previews, quick view
 - Task: Fixes from the Nov 25 site audit. The logbook and projects only appeared after JavaScript ran, the hero h1 read "SushinBandha", link previews had no image, robots.txt still had the template sitemap line, and the sitemap listed one URL
 - Server render: app/(deck)/page.tsx edits deck-markup.html on the server (exact anchors, build fails if one goes missing): h1 gets a space, logbook rows are written into #lbRows (flight-deck.js still replaces them), Featured Projects gets a line of case study links, hero gets a Quick view button. deck-markup.html, deck.css and flight-deck.js are unchanged
