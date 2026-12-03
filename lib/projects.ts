@@ -25,10 +25,22 @@ export const projects: Project[] = [
     title: "Relay",
     description:
       "Incident and emergency response platform that routes an incident to the nearest qualified on-duty responder across departments (EMS, security, event operations), instead of each organization running its own radio and roll-call process. I'm building it on my own and handling both the product side and the backend. It comes straight from working as an EMT and supervising 60,000+ patron events.",
-    tags: ["Product Management", "Backend Engineering", "Incident Response", "Emergency Services"],
+    tags: ["Product Management", "Backend Engineering", "Incident Response", "Emergency Services", "Next.js", "TypeScript"],
     image: "/project-banners/relay.svg",
-    status: "coming-soon",
-    isPrivate: true,
+    githubUrl: "https://github.com/bsushin0/Project-Relay",
+    liveUrl: "https://relay.sushinbandha.com",
+    status: "available",
+  },
+  {
+    id: 9,
+    title: "Emzi",
+    description:
+      "Turns a recording of an EMS or event medical call into a timeline of what happened and when. You record the call, Whisper transcribes it in the browser, and Emzi picks out the call times, the care given, each set of vitals said out loud, patient info and key quotes, each with its clock time. Recording, transcription and the timeline all stay on the device. It comes from writing these reports myself as an EMT at events.",
+    tags: ["Next.js", "TypeScript", "Whisper", "transformers.js", "Speech to Text", "Emergency Services"],
+    image: "/project-banners/emzi.svg",
+    githubUrl: "https://github.com/bsushin0/Project-Emzi",
+    liveUrl: "https://emzi.sushinbandha.com",
+    status: "available",
   },
   {
     id: 1,
