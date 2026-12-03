@@ -22,7 +22,7 @@ All active goals and work logs are recorded here by Mira and her team.
 - Previews and SEO: /og.png drawn at build time with next/og, summary_large_image card, canonical URL per page, schema.org Person JSON-LD on / and /quick, sitemap lists every page, robots.txt points at it
 - Quick view: /quick, a one-screen summary with resume, LinkedIn, GitHub, current roles and project links. New (lite) route group with its own small CSS: no Tailwind, web fonts or chatbot
 - Files: app/(deck)/page.tsx, app/(lite)/*, app/og.png/route.tsx, app/sitemap.ts, app/(site)/projects/preflight-briefer/page.tsx, lib/{case-studies,site-metadata,projects}.ts, public/robots.txt, public/project-banners/emzi.svg, package.json 4.4.0
-- Dec 3: Relay and Emzi MVPs built in their own repos (bsushin0/Project-Relay, bsushin0/Project-Emzi). Relay now links its code and is no longer marked private; Emzi added as project 9 with a banner and case study. Both stay "coming-soon" and keep a demo placeholder until they are deployed
+- Dec 3: Relay and Emzi MVPs built in their own repos (bsushin0/Project-Relay, bsushin0/Project-Emzi). Relay now links its code and is no longer marked private; Emzi added as project 9 with a banner and case study. Both are deployed as their own Vercel projects at relay.sushinbandha.com and emzi.sushinbandha.com, marked "available" with demo links on their case studies
 - Not verified: no local build (dependencies not installed here) and the Vercel preview is blocked until the branch head is a signed commit
 - Status: IN PROGRESS (awaiting a signed commit for the preview, then owner review; placeholders to fill)
 - Next: NONE

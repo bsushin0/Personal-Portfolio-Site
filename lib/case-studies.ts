@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
     resultTodo: "Add where it goes next (a pilot, real users) once there is something to show.",
     whatBroke: null,
     whatBrokeTodo: "Add one thing that didn't work the first time and how you changed it.",
-    demoTodo: "Demo link once the Relay MVP is deployed.",
+    demo: { label: "Try the Relay demo", href: "https://relay.sushinbandha.com" },
   },
   {
     slug: "emzi",
@@ -73,7 +73,7 @@ export const caseStudies: CaseStudy[] = [
     resultTodo: "Add how it did on a real practice call once you've tried it (what it caught, what it missed).",
     whatBroke: null,
     whatBrokeTodo: "Add one thing that broke (a misheard vital, a false match) and how you fixed it.",
-    demoTodo: "Demo link once the Emzi MVP is deployed.",
+    demo: { label: "Try Emzi", href: "https://emzi.sushinbandha.com" },
   },
   {
     slug: "basf-wine-forecasting",

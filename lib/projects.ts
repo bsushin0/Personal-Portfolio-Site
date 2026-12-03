@@ -28,7 +28,8 @@ export const projects: Project[] = [
     tags: ["Product Management", "Backend Engineering", "Incident Response", "Emergency Services", "Next.js", "TypeScript"],
     image: "/project-banners/relay.svg",
     githubUrl: "https://github.com/bsushin0/Project-Relay",
-    status: "coming-soon",
+    liveUrl: "https://relay.sushinbandha.com",
+    status: "available",
   },
   {
     id: 9,
@@ -38,7 +39,8 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Whisper", "transformers.js", "Speech to Text", "Emergency Services"],
     image: "/project-banners/emzi.svg",
     githubUrl: "https://github.com/bsushin0/Project-Emzi",
-    status: "coming-soon",
+    liveUrl: "https://emzi.sushinbandha.com",
+    status: "available",
   },
   {
     id: 1,
