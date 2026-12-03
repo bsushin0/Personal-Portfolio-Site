@@ -8,6 +8,8 @@ export type Project = {
   liveUrl?: string;
   status?: "available" | "coming-soon" | "not-available";
   isPrivate?: boolean;
+  // Extra pages beside the demo and the code, like an idea page or a design proposal.
+  links?: { label: string; href: string; icon: "info" | "phone" }[];
 };
 
 export const projects: Project[] = [
@@ -24,11 +26,31 @@ export const projects: Project[] = [
     id: 5,
     title: "Relay",
     description:
-      "Incident and emergency response platform that routes an incident to the nearest qualified on-duty responder across departments (EMS, security, event operations), instead of each organization running its own radio and roll-call process. I'm building it on my own and handling both the product side and the backend. It comes straight from working as an EMT and supervising 60,000+ patron events.",
-    tags: ["Product Management", "Backend Engineering", "Incident Response", "Emergency Services"],
+      "Incident and emergency response platform that routes an incident to the nearest qualified on-duty responder across departments (EMS, security, event operations), instead of each organization running its own radio and roll-call process. The desktop dispatch console runs whole events: rosters, posts, incidents, a responder view, an incident log and an after-action report. Android and iPhone frameworks and a design proposal lay out what the phone apps need. I'm building it on my own and handling both the product side and the backend. It comes straight from working as an EMT and supervising 60,000+ patron events.",
+    tags: ["Product Management", "Backend Engineering", "Incident Response", "Emergency Services", "Next.js", "TypeScript"],
     image: "/project-banners/relay.svg",
-    status: "coming-soon",
-    isPrivate: true,
+    githubUrl: "https://github.com/bsushin0/Project-Relay",
+    liveUrl: "https://relay.sushinbandha.com",
+    links: [
+      { label: "The idea", href: "https://relay.sushinbandha.com/idea", icon: "info" },
+      { label: "Mobile plan", href: "https://relay.sushinbandha.com/mobile", icon: "phone" },
+    ],
+    status: "available",
+  },
+  {
+    id: 9,
+    title: "Emzi",
+    description:
+      "Turns a recording of an EMS or event medical call into a timeline of what happened and when, and drafts the narrative for the report. You record the call, Whisper transcribes it on the device, and Emzi picks out the call times, the care given, each set of vitals (even said as words), patient info and what the patient said, each with its clock time. The desktop app keeps a library of calls with speaker tags, editing, CHART or SOAP drafts and exports, and Android and iPhone frameworks with a design proposal plan the phone apps. Recordings and reports stay on the device. It comes from writing these reports myself as an EMT at events.",
+    tags: ["Next.js", "TypeScript", "Whisper", "transformers.js", "Speech to Text", "Emergency Services"],
+    image: "/project-banners/emzi.svg",
+    githubUrl: "https://github.com/bsushin0/Project-Emzi",
+    liveUrl: "https://emzi.sushinbandha.com",
+    links: [
+      { label: "The idea", href: "https://emzi.sushinbandha.com/idea", icon: "info" },
+      { label: "Mobile plan", href: "https://emzi.sushinbandha.com/mobile", icon: "phone" },
+    ],
+    status: "available",
   },
   {
     id: 1,

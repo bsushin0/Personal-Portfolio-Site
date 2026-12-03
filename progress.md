@@ -15,6 +15,27 @@ All active goals and work logs are recorded here by Mira and her team.
 
 -->
 
+## [2026-12-03] v4.5.0 Relay and Emzi as full apps, with idea and mobile plan links
+- Task: Relay and Emzi are now full desktop apps. Their first versions moved to /idea on each app, and each has a /mobile page with the Android and iPhone design proposal
+- Projects: lib/projects.ts gets an optional links list (label, address, icon). Relay and Emzi list "The idea" and "Mobile plan", and their descriptions now describe the full apps
+- Where the links show: the boarding pass on the home page (new info and phone icons in flight-deck.js), the project cards on /quick, and the Links section of each case study
+- Case studies: Relay's result and Emzi's approach describe the full apps; demo buttons read "Open Relay" and "Open Emzi"
+- Files: lib/projects.ts, lib/case-studies.ts, app/(lite)/work/[slug]/page.tsx, app/(lite)/quick/page.tsx, public/flight-deck.js, package.json 4.5.0
+- Status: IN PROGRESS (built from site-fixes-v4.4, so it merges after that PR; needs a signed commit for the Vercel preview)
+- Next: NONE
+
+## [2026-11-25] v4.4.0 server-rendered content, case studies, link previews, quick view
+- Task: Fixes from the Nov 25 site audit. The logbook and projects only appeared after JavaScript ran, the hero h1 read "SushinBandha", link previews had no image, robots.txt still had the template sitemap line, and the sitemap listed one URL
+- Server render: app/(deck)/page.tsx edits deck-markup.html on the server (exact anchors, build fails if one goes missing): h1 gets a space, logbook rows are written into #lbRows (flight-deck.js still replaces them), Featured Projects gets a line of case study links, hero gets a Quick view button. deck-markup.html, deck.css and flight-deck.js are unchanged
+- Case studies: lib/case-studies.ts holds problem, approach, result, what broke and demo link for all 9 projects; pages at /work and /work/[slug]. Fields left null show a dashed "to fill in" box on preview builds and are hidden on production (VERCEL_ENV)
+- Previews and SEO: /og.png drawn at build time with next/og, summary_large_image card, canonical URL per page, schema.org Person JSON-LD on / and /quick, sitemap lists every page, robots.txt points at it
+- Quick view: /quick, a one-screen summary with resume, LinkedIn, GitHub, current roles and project links. New (lite) route group with its own small CSS: no Tailwind, web fonts or chatbot
+- Files: app/(deck)/page.tsx, app/(lite)/*, app/og.png/route.tsx, app/sitemap.ts, app/(site)/projects/preflight-briefer/page.tsx, lib/{case-studies,site-metadata,projects}.ts, public/robots.txt, public/project-banners/emzi.svg, package.json 4.4.0
+- Dec 3: Relay and Emzi MVPs built in their own repos (bsushin0/Project-Relay, bsushin0/Project-Emzi). Relay now links its code and is no longer marked private; Emzi added as project 9 with a banner and case study. Both are deployed as their own Vercel projects at relay.sushinbandha.com and emzi.sushinbandha.com, marked "available" with demo links on their case studies
+- Not verified: no local build (dependencies not installed here) and the Vercel preview is blocked until the branch head is a signed commit
+- Status: IN PROGRESS (awaiting a signed commit for the preview, then owner review; placeholders to fill)
+- Next: NONE
+
 ## [2026-10-28] claude — v4.3.0 nearest live feeds, transcripts, quieter effects
 - Task: Owner asked for live transcripts in the radio feed while LiveATC audio plays, a LIVE ATC on/off button in the cockpit header, feeds chosen from the visitor's location, and less sound-effect noise (departure board especially)
 - Feeds: lib/atc-feeds.ts, 45 airports / ~115 LiveATC mounts curated by hand from LiveATC airport pages (their ToS bars automated scraping; keep it hand-maintained). /api/wx now also returns coarse lat/lon (0.1°) from Vercel IP geolocation; the radio tunes the nearest airport within 250 mi (else KLAF) and has an airport picker. Mounts fall back in order when one is down
